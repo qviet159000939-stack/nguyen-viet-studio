@@ -1,0 +1,811 @@
+
+/* ===== ROYAL IMPERIAL DESIGN SYSTEM ===== */
+
+:root {
+  --black: #0c0b0a;
+  --dark: #141210;
+  --panel: #1b1814;
+  --gold: #c9aa74;
+  --gold-light: #f2dfaf;
+  --muted: #b9ad99;
+  --ivory: #f3ead9;
+  --line: #594a34;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--ivory);
+  font-family: "Be Vietnam Pro", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body.intro-open {
+  overflow: hidden;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 5px;
+}
+
+/* ===== MÀN HÌNH QUẢNG CÁO ===== */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 25px;
+  text-align: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%,
+      #2a2117 0%, #0c0b0a 65%);
+  isolation: isolate;
+  opacity: 1;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.intro.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* HÀO QUANG VÀNG NHẸ */
+.intro-glow {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(75vw, 650px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle, #c9aa7424, transparent 68%);
+  filter: blur(35px);
+  transform: translate(-50%, -50%);
+  animation: goldBreath 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* HẠT ÁNH KIM TRONG KHÔNG GIAN */
+.gold-particles {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  pointer-events: none;
+  background-image:
+    radial-gradient(#c9aa74 1px, transparent 2px),
+    radial-gradient(#f2dfaf 1px, transparent 2px);
+  background-size: 125px 125px, 210px 210px;
+  background-position: 20px 30px, 90px 70px;
+  animation: goldDrift 24s linear infinite;
+}
+
+.intro-frame,
+.intro-footer {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  z-index: 2;
+}
+
+.intro-frame {
+  top: 32px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.intro-footer {
+  bottom: 27px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.intro-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 850px;
+  padding: 30px 0;
+  animation: royalEntrance 1.4s ease both;
+}
+
+/* BIỂU TƯỢNG VƯƠNG MIỆN NV */
+.royal-emblem {
+  width: clamp(140px, 23vw, 205px);
+  margin: 0 auto 16px;
+  color: var(--gold);
+  filter: drop-shadow(0 0 18px #c9aa7440);
+  animation: emblemFloat 6s ease-in-out infinite;
+}
+
+.royal-emblem svg {
+  display: block;
+  width: 100%;
+}
+
+.eyebrow,
+.section-kicker {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+/* CHỮ VÀNG ÁNH KIM */
+.intro-title {
+  position: relative;
+  margin: 15px 0;
+  font-family: "Cormorant Garamond",
+               Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(48px, 8vw, 105px);
+  line-height: 0.95;
+  letter-spacing: 2px;
+  color: var(--ivory);
+}
+
+.intro-title span {
+  display: block;
+  background: linear-gradient(
+    110deg,
+    #977441 0%,
+    #f7e7bc 35%,
+    #c49b5e 55%,
+    #f2dfaf 75%,
+    #977441 100%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: goldShine 7s ease-in-out infinite;
+}
+
+.gold-divider,
+.fine-line {
+  width: 150px;
+  margin: 24px auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg, transparent, var(--gold), transparent);
+}
+
+.gold-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gold-divider span {
+  position: absolute;
+  padding: 0 12px;
+  background: #1a1510;
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.intro-subtitle {
+  margin: 18px 0;
+  font-size: clamp(15px, 2.2vw, 23px);
+  font-weight: 500;
+  letter-spacing: 3px;
+  line-height: 1.7;
+}
+
+.intro-description {
+  max-width: 570px;
+  margin: 0 auto 24px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* NÚT VIP */
+.royal-button {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 22px;
+  padding: 18px 30px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(
+    120deg, #b28e57, #e4c791, #b28e57);
+  color: #17120b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+.royal-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    90deg, transparent, #ffffff85, transparent);
+  transform: skewX(-25deg);
+  animation: buttonSweep 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.royal-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 35px #c9aa7440;
+}
+
+/* ===== WEBSITE CHÍNH ===== */
+
+#mainWebsite {
+  min-height: 100vh;
+  animation: siteEntrance .8s ease both;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 6%;
+  background: #0c0b0aef;
+  border-bottom: 1px solid #594a3460;
+  backdrop-filter: blur(15px);
+}
+
+.brand {
+  white-space: nowrap;
+  color: var(--gold-light);
+  font-family: "Cormorant Garamond",
+               Georgia, serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.brand-symbol {
+  color: var(--gold);
+  margin-right: 8px;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.site-header nav a {
+  color: var(--muted);
+  font-size: 11px;
+  transition: color .3s;
+}
+
+.site-header nav a:hover {
+  color: var(--gold-light);
+}
+
+/* HERO */
+.hero {
+  min-height: 88vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center,
+      #292116 0%, transparent 65%);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 35px;
+  border: 1px solid #79623b40;
+  pointer-events: none;
+}
+
+.hero-decoration {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #c9aa7425;
+  font-size: clamp(180px, 30vw, 400px);
+  font-family: Georgia, serif;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  max-width: 900px;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-family: "Cormorant Garamond",
+               Georgia, serif;
+  font-size: clamp(52px, 8vw, 108px);
+  line-height: 1;
+  font-weight: 500;
+  margin: 22px 0;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--gold);
+}
+
+.hero-description {
+  max-width: 650px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2.1;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 35px;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* SECTION CHUNG */
+.section {
+  padding: 115px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.section-heading h2,
+.contact h2 {
+  font-family: "Cormorant Garamond",
+               Georgia, serif;
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 22px 0;
+}
+
+.section-heading h2 em,
+.contact h2 em {
+  color: var(--gold);
+  font-style: normal;
+}
+
+.section-description {
+  max-width: 760px;
+  margin: 0 auto 50px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2.1;
+  text-align: center;
+}
+
+/* GIỚI THIỆU */
+.about {
+  background: #15120f;
+  text-align: center;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.value-card {
+  padding: 45px 26px;
+  border: 1px solid #79623b65;
+  background: #1b1712;
+  transition:
+    transform .4s,
+    border-color .4s;
+}
+
+.value-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+}
+
+.value-number {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 35px;
+}
+
+.value-card h3 {
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+}
+
+.value-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+/* DỊCH VỤ */
+.services {
+  background: var(--black);
+}
+
+.service-list {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 55px 1fr 35px;
+  align-items: center;
+  gap: 15px;
+  padding: 28px 10px;
+  border-bottom: 1px solid #79623b65;
+  transition: background .3s;
+}
+
+.service-row:hover {
+  background: #c9aa740a;
+}
+
+.service-row > span {
+  color: var(--gold);
+  font-family: Georgia, serif;
+}
+
+.service-row h3 {
+  font-size: 15px;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.service-row p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.service-arrow {
+  font-size: 23px;
+}
+
+/* DỰ ÁN MẪU */
+.projects {
+  background: #15120f;
+}
+
+.project-grid {
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin: auto;
+}
+
+.project-card {
+  min-height: 400px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 1px solid #79623b70;
+  text-align: center;
+  overflow: hidden;
+  transition: border-color .4s;
+}
+
+.project-card:hover {
+  border-color: var(--gold);
+}
+
+.project-one {
+  background: radial-gradient(
+    ellipse, #49351c, #13100c 75%);
+}
+
+.project-two {
+  background: radial-gradient(
+    ellipse, #3c3330, #13100c 75%);
+}
+
+.project-index {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.project-mark {
+  font-family: "Cormorant Garamond",
+               Georgia, serif;
+  font-size: 115px;
+  color: var(--gold);
+  text-shadow: 0 0 40px #c9aa7440;
+  transition: transform .6s ease;
+}
+
+.project-card:hover .project-mark {
+  transform: scale(1.08);
+}
+
+.project-card h3 {
+  margin: 10px 0;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* LIÊN HỆ */
+.contact {
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center,
+      #302419, #0c0b0a 75%);
+}
+
+.contact-inner {
+  max-width: 800px;
+}
+
+.contact h2 em {
+  display: block;
+}
+
+.contact p {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+}
+
+.contact-message {
+  min-height: 25px;
+  font-size: 12px !important;
+  color: var(--gold-light) !important;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 35px 7%;
+  border-top: 1px solid var(--line);
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* HIỆU ỨNG CUỘN */
+.reveal {
+  opacity: 0;
+  translate: 0 40px;
+  transition:
+    opacity .9s ease,
+    translate .9s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ANIMATION */
+@keyframes royalEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes goldBreath {
+  0%, 100% {
+    opacity: .5;
+    scale: 1;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.2;
+  }
+}
+
+@keyframes emblemFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes goldShine {
+  0%, 15% { background-position: 100% 50%; }
+  65%, 100% { background-position: 0% 50%; }
+}
+
+@keyframes goldDrift {
+  from {
+    background-position: 20px 30px, 90px 70px;
+  }
+  to {
+    background-position: 145px 155px, 300px 280px;
+  }
+}
+
+@keyframes buttonSweep {
+  0%, 55% { left: -110%; }
+  85%, 100% { left: 140%; }
+}
+
+@keyframes siteEntrance {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* TABLET & ĐIỆN THOẠI */
+@media (max-width: 800px) {
+  .site-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .site-header nav {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .values-grid,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 85px 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 145px;
+  }
+
+  .intro {
+    padding: 85px 20px;
+  }
+
+  .intro-frame,
+  .intro-footer {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .royal-emblem {
+    width: 130px;
+  }
+
+  .eyebrow {
+    letter-spacing: 2px;
+    font-size: 9px;
+  }
+
+  .intro-description {
+    font-size: 12px;
+  }
+
+  .royal-button {
+    padding: 17px 18px;
+    font-size: 10px;
+  }
+
+  .hero::before {
+    inset: 12px;
+  }
+
+  .service-row {
+    grid-template-columns: 30px 1fr 20px;
+  }
+
+  .service-row h3 {
+    font-size: 13px;
+  }
+
+  .site-footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* HỖ TRỢ NGƯỜI MUỐN GIẢM CHUYỂN ĐỘNG */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    translate: none;
+  }
+}
