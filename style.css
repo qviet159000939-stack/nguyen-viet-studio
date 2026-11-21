@@ -809,3 +809,122 @@ a:focus-visible {
     translate: none;
   }
 }
+
+
+/* ===== ROYAL IMPERIAL V13 LOADING ===== */
+
+.royal-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #291a0c 0%,
+    #100b07 68%,
+    #070605 100%
+  );
+  opacity: 1;
+  transition: opacity 0.18s ease;
+}
+
+.royal-loader.loader-hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.royal-loader-art {
+  width: min(95vw, 540px);
+  text-align: center;
+}
+
+.royal-crown-v13 {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.v13-loading-text {
+  margin-top: 2px;
+  color: #dabb82;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 6px;
+}
+
+/* 5 VIEN NGOC NHAP NHAY */
+.v13-gem {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: v13GemBlink 1.55s ease-in-out infinite;
+}
+
+.v13-gem:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.v13-gem:nth-child(2) {
+  animation-delay: .22s;
+}
+
+.v13-gem:nth-child(3) {
+  animation-delay: .44s;
+}
+
+.v13-gem:nth-child(4) {
+  animation-delay: .66s;
+}
+
+.v13-gem:nth-child(5) {
+  animation-delay: .88s;
+}
+
+@keyframes v13GemBlink {
+  0%, 12%, 77%, 100% {
+    opacity: .38;
+    transform: scale(1);
+    filter: drop-shadow(0 0 1px #bd8a41);
+  }
+
+  24%, 41% {
+    opacity: 1;
+    transform: scale(1.17);
+    filter:
+      drop-shadow(0 0 10px #ffebbb)
+      drop-shadow(0 0 3px #ffffff);
+  }
+}
+
+/* ANH SANG SAO BANG */
+#v13TrailGlow,
+#v13TrailMain,
+#v13TrailCore,
+#v13MeteorHead {
+  pointer-events: none;
+}
+
+#v13MeteorHead {
+  filter: drop-shadow(0 0 5px #ffe6a2);
+}
+
+@media (max-width: 600px) {
+  .royal-loader-art {
+    width: 98vw;
+  }
+
+  .v13-loading-text {
+    font-size: 9px;
+    letter-spacing: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v13-gem {
+    animation: none;
+    opacity: 1;
+  }
+}
+
