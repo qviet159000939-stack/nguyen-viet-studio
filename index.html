@@ -538,6 +538,82 @@
     </footer>
   </div>
 
+ 
+<!-- LUXURY CUSTOMER CARE -->
+<div class="lux-care" id="luxCare">
+
+  <!-- Icon vương miện khi thu gọn -->
+  <button class="lux-care-icon"
+          id="luxCareOpen"
+          type="button"
+          aria-label="Mở chăm sóc khách hàng"
+          aria-expanded="false">
+    <img src="luxury_crown.png"
+         alt="Vương miện Luxury Việt Nguyễn">
+  </button>
+
+  <!-- Khung chat -->
+  <section class="lux-care-panel"
+           id="luxCarePanel"
+           aria-label="Luxury Customer Care">
+
+    <div class="lux-care-header">
+      <img src="luxury_crown.png"
+           alt=""
+           class="lux-care-avatar">
+
+      <div class="lux-care-name">
+        <strong>LUXURY CUSTOMER CARE</strong>
+        <small>VIỆT NGUYỄN STUDIO</small>
+      </div>
+
+      <button class="lux-care-close"
+              id="luxCareClose"
+              type="button"
+              aria-label="Thu gọn chat">×</button>
+    </div>
+
+    <div class="lux-care-messages"
+         id="luxCareMessages">
+      <div class="lux-care-message bot">
+        Xin kính chào Quý khách! 👑
+
+        Luxury Customer Care hân hạnh
+        được hỗ trợ Quý khách hôm nay.
+      </div>
+    </div>
+
+    <div class="lux-care-quick">
+      <button type="button"
+              data-lux-question="Tư vấn dịch vụ">
+        Tư vấn dịch vụ
+      </button>
+
+      <button type="button"
+              data-lux-question="Báo giá">
+        Báo giá
+      </button>
+
+      <button type="button"
+              data-lux-question="Liên hệ">
+        Liên hệ
+      </button>
+    </div>
+
+    <form class="lux-care-form" id="luxCareForm">
+      <input id="luxCareInput"
+             type="text"
+             placeholder="Nhập tin nhắn..."
+             aria-label="Nhập tin nhắn"
+             autocomplete="off">
+
+      <button type="submit">Gửi</button>
+    </form>
+
+  </section>
+</div>
+<!-- END LUXURY CUSTOMER CARE -->
+
   <script src="script.js"></script>
 </body>
 </html>

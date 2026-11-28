@@ -928,3 +928,209 @@ a:focus-visible {
   }
 }
 
+
+/* ===== LUXURY CUSTOMER CARE ===== */
+
+.lux-care,
+.lux-care * {
+  box-sizing: border-box;
+}
+
+.lux-care {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 15000;
+  font-family: Arial, sans-serif;
+}
+
+/* Khong hien chat tren man hinh quang cao */
+body.intro-open .lux-care {
+  display: none;
+}
+
+/* ICON VUONG MIEN GOC */
+.lux-care-icon {
+  width: 78px;
+  height: 78px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: block;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0,0,0,.35);
+  transition: transform .2s ease;
+}
+
+.lux-care-icon:hover {
+  transform: scale(1.07);
+}
+
+.lux-care-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/* KHUNG CHAT */
+.lux-care-panel {
+  display: none;
+  width: min(345px, calc(100vw - 35px));
+  height: min(480px, calc(100dvh - 60px));
+  background: #16110d;
+  border: 1px solid #86673d;
+  border-radius: 16px;
+  box-shadow: 0 20px 55px rgba(0,0,0,.65);
+  overflow: hidden;
+  flex-direction: column;
+}
+
+/* Khi mo chat */
+.lux-care.open .lux-care-panel {
+  display: flex;
+}
+
+.lux-care.open .lux-care-icon {
+  display: none;
+}
+
+/* HEADER */
+.lux-care-header {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #2a1f15;
+  border-bottom: 1px solid #695136;
+}
+
+.lux-care-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.lux-care-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.lux-care-name strong {
+  display: block;
+  color: #f1d4a0;
+  font-size: 12px;
+}
+
+.lux-care-name small {
+  display: block;
+  margin-top: 4px;
+  color: #b69d76;
+  font-size: 10px;
+}
+
+.lux-care-close {
+  width: 31px;
+  height: 31px;
+  border: 1px solid #78603f;
+  border-radius: 50%;
+  background: transparent;
+  color: #e8c997;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* TIN NHAN */
+.lux-care-messages {
+  flex: 1;
+  min-height: 0;
+  padding: 13px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.lux-care-message {
+  max-width: 88%;
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.lux-care-message.bot {
+  align-self: flex-start;
+  background: #30261c;
+  border: 1px solid #4d3c29;
+  color: #f0e1cd;
+}
+
+.lux-care-message.user {
+  align-self: flex-end;
+  background: #dcb978;
+  color: #29190b;
+}
+
+/* CAU HOI NHANH */
+.lux-care-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 0 12px 10px;
+}
+
+.lux-care-quick button {
+  padding: 7px;
+  border: 1px solid #705536;
+  border-radius: 20px;
+  background: #2a2118;
+  color: #e5c58c;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* O NHAP */
+.lux-care-form {
+  display: flex;
+  gap: 8px;
+  padding: 11px;
+  border-top: 1px solid #493724;
+}
+
+.lux-care-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  background: #231a12;
+  border: 1px solid #6b5335;
+  border-radius: 7px;
+  color: #fff;
+  outline: none;
+}
+
+.lux-care-form button {
+  padding: 0 14px;
+  background: #d7b277;
+  border: 0;
+  border-radius: 7px;
+  color: #231508;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* DIEN THOAI */
+@media (max-width: 600px) {
+  .lux-care {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .lux-care-panel {
+    width: min(345px, calc(100vw - 32px));
+  }
+}
