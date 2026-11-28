@@ -368,7 +368,7 @@ async function sendMessage(value) {
     luxHistory.push(
       { role: "user", text: text },
       { role: "model", text: data.reply }
-    );xd
+    );
 
     // Chi giu cac tin nhan gan nhat
     if (luxHistory.length > 8) {

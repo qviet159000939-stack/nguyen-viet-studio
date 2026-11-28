@@ -1,0 +1,153 @@
+/* ===== NV MEMBER TRANSITION: BAT DAU ===== */
+#nvMemberTransition,
+#nvMemberTransition * {
+  box-sizing: border-box;
+}
+
+#nvMemberTransition {
+  position: fixed;
+  inset: 0;
+  z-index: 14000;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  isolation: isolate;
+}
+
+#nvMemberTransition[hidden] {
+  display: none !important;
+}
+
+#nvMemberTransition .nvmt-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 19, 20, 0.95);
+}
+
+#nvMemberTransition .nvmt-wall {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nvmt-gap);
+  transform: translate(-50%, -50%) rotate(var(--nvmt-angle, 25deg));
+  transform-origin: center;
+}
+
+#nvMemberTransition .nvmt-lane {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: var(--nvmt-width);
+  gap: var(--nvmt-gap);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+#nvMemberTransition .nvmt-slot {
+  position:relative;
+  width:var(--nvmt-width);
+  height:var(--nvmt-height);
+  flex:0 0 auto;
+}
+
+#nvMemberTransition .nvmt-member {
+  position:absolute;
+  left:0;
+  top:0;
+  width:200px;
+  height:440px;
+  overflow:hidden;
+  border:1px solid #b89b67;
+  border-radius:12px;
+  background:linear-gradient(145deg,#2d3031,#1c1e20 65%,#111314);
+  box-shadow:inset 0 0 0 4px #111313,0 14px 32px #000b;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:20px;
+  font-family:Georgia,serif;
+  isolation:isolate;
+  transform:scale(var(--nvmt-scale));
+  transform-origin:0 0;
+}
+
+#nvMemberTransition .nvmt-motifs {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  opacity:.3;
+}
+
+#nvMemberTransition .nvmt-member:after {
+  content:"";
+  position:absolute;
+  inset:5px;
+  border:1px solid #d1ac735e;
+  border-radius:8px;
+  pointer-events:none;
+  z-index:3;
+}
+
+#nvMemberTransition .nvmt-member-content {
+  position:relative;
+  z-index:2;
+}
+
+#nvMemberTransition .nvmt-card-top {
+  display:flex;
+  justify-content:space-between;
+  font:10px Arial,sans-serif;
+  letter-spacing:.7px;
+  color:#e3c48b;
+}
+
+#nvMemberTransition .nvmt-card-center {
+  text-align:center;
+  color:#edcf96;
+  text-shadow:0 2px 18px #000;
+}
+
+#nvMemberTransition .nvmt-card-logo {
+  display:block;
+  font:normal 72px Georgia,serif;
+}
+
+#nvMemberTransition .nvmt-card-center small {
+  display:block;
+  font:600 11px Arial,sans-serif;
+  letter-spacing:.8px;
+  color:#f6da9d;
+  text-shadow:0 1px 3px #000,0 0 6px #000;
+}
+
+#nvMemberTransition .nvmt-card-name {
+  font:22px/1.15 Georgia,serif;
+  color:#efd29e;
+}
+
+#nvMemberTransition .nvmt-card-sub {
+  font:10px Arial,sans-serif;
+  color:#bca57e;
+  margin-top:8px;
+  letter-spacing:.7px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nvMemberTransition {
+    display: none !important;
+  }
+}
+/* ===== NV MEMBER TRANSITION: KET THUC ===== */
+
+/* Performance: use a single shared pattern and compositor-only lane motion. */
+#nvMemberTransition .nvmt-shared-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* V5: Mot section ngan chiem tron vung nhin duoi thanh menu.
+   Section dai van mo rong de doc het noi dung. */
+#mainWebsite main > section[id] {
+  min-height: calc(100dvh - var(--nvmt-header-height, 0px));
+}
