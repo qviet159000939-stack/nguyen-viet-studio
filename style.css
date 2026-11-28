@@ -944,10 +944,12 @@ a:focus-visible {
   font-family: Arial, sans-serif;
 }
 
-/* Khong hien chat tren man hinh quang cao */
-body.intro-open .lux-care {
+
+/* Chi an chat khi man hinh quang cao con hien */
+body.intro-open:has(#intro:not(.hide)) .lux-care {
   display: none;
 }
+
 
 /* ICON VUONG MIEN GOC */
 .lux-care-icon {
