@@ -236,3 +236,175 @@ if (contactBtn && contactMessage) {
   }
 })();
 
+
+// ===== LUXURY CUSTOMER CARE =====
+
+(function () {
+  const chat = document.getElementById("luxCare");
+  const openBtn = document.getElementById("luxCareOpen");
+  const closeBtn = document.getElementById("luxCareClose");
+  const form = document.getElementById("luxCareForm");
+  const input = document.getElementById("luxCareInput");
+  const messages = document.getElementById("luxCareMessages");
+
+  if (!chat || !openBtn || !closeBtn ||
+      !form || !input || !messages) {
+    return;
+  }
+
+  // Mo khung chat
+  openBtn.addEventListener("click", function () {
+    chat.classList.add("open");
+    openBtn.setAttribute("aria-expanded", "true");
+    input.focus();
+  });
+
+  // Thu gon ve icon vuong mien
+  closeBtn.addEventListener("click", function () {
+    chat.classList.remove("open");
+    openBtn.setAttribute("aria-expanded", "false");
+    openBtn.focus();
+  });
+
+  function addMessage(text, role) {
+    const element = document.createElement("div");
+    element.className = "lux-care-message " + role;
+    element.textContent = text;
+
+    messages.appendChild(element);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  // Tra loi mau - chua ket noi AI that
+  function getReply(text) {
+    const q = text.toLowerCase();
+
+    if (q.includes("giá") || q.includes("bao nhiêu")) {
+      return "Dạ, Quý khách vui lòng cho biết " +
+        "hạng mục và yêu cầu cụ thể để được " +
+        "tư vấn chi phí phù hợp ạ.";
+    }
+
+    if (q.includes("liên hệ") ||
+        q.includes("nhân viên")) {
+      return "Dạ, đây là khung chat tự động. " +
+        "Quý khách vui lòng sử dụng kênh " +
+        "liên hệ chính thức trên website " +
+        "để trao đổi trực tiếp với studio ạ.";
+    }
+
+    if (q.includes("dịch vụ") ||
+        q.includes("tư vấn")) {
+      return "Dạ, Quý khách đang quan tâm " +
+        "đến thiết kế logo, nhận diện thương hiệu " +
+        "hay website ạ?";
+    }
+
+    return "Dạ, cảm ơn Quý khách! " +
+      "Luxury Customer Care rất hân hạnh " +
+      "được hỗ trợ. Quý khách có thể chia sẻ " +
+      "thêm nhu cầu của mình ạ.";
+  }
+
+ 
+/* ===== GEMINI AI - LUXURY CUSTOMER CARE ===== */
+
+const GEMINI_WORKER =
+  "https://young-smoke-b709.q-viet159000939.workers.dev/chat";
+
+const luxHistory = [];
+let luxAiBusy = false;
+
+async function sendMessage(value) {
+  const text = String(value || "").trim();
+
+  if (!text || luxAiBusy) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  luxAiBusy = true;
+
+  // Hien thi trang thai dang tra loi
+  const status = document.createElement("div");
+  status.className = "lux-care-message bot";
+  status.textContent = "Đang soạn câu trả lời...";
+  messages.appendChild(status);
+  messages.scrollTop = messages.scrollHeight;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () => controller.abort(),
+    20000
+  );
+
+  try {
+    const response = await fetch(GEMINI_WORKER, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: text,
+        history: luxHistory.slice(-8)
+      }),
+      signal: controller.signal
+    });
+
+    if (!response.ok) {
+      throw new Error("Gemini unavailable");
+    }
+
+    const data = await response.json();
+
+    if (!data.reply) {
+      throw new Error("Empty AI response");
+    }
+
+    status.remove();
+    addMessage(data.reply, "bot");
+
+    // Ghi nho noi dung trong phien chat hien tai
+    luxHistory.push(
+      { role: "user", text: text },
+      { role: "model", text: data.reply }
+    );xd
+
+    // Chi giu cac tin nhan gan nhat
+    if (luxHistory.length > 8) {
+      luxHistory.splice(0, luxHistory.length - 8);
+    }
+
+  } catch (error) {
+    status.remove();
+
+    addMessage(
+      "Dạ, hiện tại hệ thống tư vấn tự động " +
+      "đang tạm gián đoạn. Quý khách vui lòng " +
+      "liên hệ trực tiếp với studio qua thông tin " +
+      "liên hệ trên website để được hỗ trợ ạ.",
+      "bot"
+    );
+
+    console.error("Luxury Gemini:", error);
+
+  } finally {
+    clearTimeout(timeout);
+    luxAiBusy = false;
+  }
+}
+
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    sendMessage(input.value);
+  });
+
+  document.querySelectorAll(
+    "[data-lux-question]"
+  ).forEach(function (button) {
+    button.addEventListener("click", function () {
+      sendMessage(button.dataset.luxQuestion);
+    });
+  });
+})();
